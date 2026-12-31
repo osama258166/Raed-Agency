@@ -240,6 +240,47 @@
     }
     .themeify-toast__close:hover { color: #ffffff; }
 
+
+    /* Promotional Video Section & Modal */
+    .promo-video-shell {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(150deg, rgba(15, 23, 42, 0.92), rgba(7, 25, 58, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 26px 65px rgba(2, 6, 23, 0.72);
+    }
+    .promo-play-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #060b19;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65);
+      animation: promoPulse 2.2s infinite;
+      transition: transform 0.25s ease;
+    }
+    .promo-play-btn:hover { transform: scale(1.08); }
+    @keyframes promoPulse {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65); }
+      70% { box-shadow: 0 0 0 20px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      place-items: center;
+      padding: 18px;
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .video-modal.is-open { display: grid; }
+
   </style>
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
@@ -425,6 +466,70 @@
              class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 rounded-xl text-center transition">
             احجز الباقة الآن
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Promotional Video Section -->
+  <section id="promo-video" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-600/40 text-cyan-300 text-xs sm:text-sm font-semibold mb-4">
+          <i class="fas fa-clapperboard"></i>
+          عرض مرئي تعريفي
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">فيديو تسويقي لوكالة <span class="text-amber-300">Raed Agency</span></h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">شاهد كيف نساعد المتاجر والعلامات التجارية على مضاعفة الظهور والتحويل عبر SEO والحملات الإعلانية وتصميم المتاجر.</p>
+      </div>
+
+      <div class="promo-video-shell grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 relative aspect-video bg-slate-950 overflow-hidden">
+          <video id="promoInlineVideo"
+                 class="w-full h-full object-cover"
+                 poster="qYNGhAuP9athdmm34TUESDwUCt30pOFjuH8VtWpX_2.jpg"
+                 autoplay
+                 muted
+                 loop
+                 controls
+                 preload="auto"
+                 playsinline>
+            <source src="promo-video.mp4" type="video/mp4" />
+          </video>
+          <button type="button"
+                  id="openPromoModalBtn"
+                  aria-label="تكبير الفيديو التسويقي"
+                  class="hidden sm:grid promo-play-btn absolute bottom-4 left-4 w-12 h-12 text-base">
+            <i class="fas fa-expand"></i>
+          </button>
+        </div>
+
+        <div class="lg:col-span-5 p-7 sm:p-9 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-bold">
+            <i class="fas fa-bolt"></i>
+            جاهز لرفع مبيعاتك
+          </div>
+          <h3 class="text-2xl font-black text-white leading-snug">لماذا تختار Raed Agency لمشروعك القادم؟</h3>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5"><i class="fas fa-circle-check text-emerald-400 mt-1"></i><span>تهيئة تقنية كاملة لـ SEO وSearch Console لزيادة الزيارات المجانية.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-circle-check text-cyan-400 mt-1"></i><span>إدارة حملات إعلانية مدفوعة بتقارير واضحة وتركيز على العائد.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-circle-check text-amber-400 mt-1"></i><span>تصميم متاجر سلة وزد وهويات بصرية ترفع ثقة العميل.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="playPromoLightboxBtn" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+              <i class="fas fa-play"></i>
+              <span>تشغيل بوضع السينما</span>
+            </button>
+            <a href="https://wa.me/966579612463?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Raed%20Agency%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1"
+               target="_blank" rel="noopener noreferrer"
+               class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-xl text-sm transition">
+              اطلب عرضك الآن
+            </a>
+          </div>
+          <p id="promoVideoHint" class="text-xs text-slate-400">
+            ضع ملف الفيديو باسم <code class="text-cyan-300">promo-video.mp4</code> بجانب الصفحة، أو استبدل الرابط برابط YouTube/Vimeo عند النشر.
+          </p>
         </div>
       </div>
     </div>
@@ -789,6 +894,26 @@
       </div>
     </div>
   </footer>
+
+  </div>
+
+
+  <!-- Cinema Video Modal -->
+  <div id="promoVideoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="الفيديو التسويقي">
+    <div class="w-full max-w-4xl rounded-3xl overflow-hidden bg-slate-950 border border-cyan-400/40 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+        <span class="font-bold text-sm text-white">Raed Agency — الفيديو التسويقي</span>
+        <button type="button" id="closePromoVideoModal" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center" aria-label="إغلاق الفيديو">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black">
+        <video id="promoModalVideo" class="w-full h-full object-contain" autoplay muted loop controls playsinline poster="qYNGhAuP9athdmm34TUESDwUCt30pOFjuH8VtWpX_2.jpg">
+          <source src="promo-video.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
 
   <!-- Themeify-style Recent Activity Toast -->
   <div id="themeifyToast" class="themeify-toast" role="status" aria-live="polite">
@@ -1186,6 +1311,161 @@
 
         setTimeout(showToast, 3500);
         setInterval(showToast, 14000);
+      })();
+
+
+      // Promotional Video Lightbox Controller
+      (function initPromoVideoModal() {
+        var modal = document.getElementById('promoVideoModal');
+        var modalVideo = document.getElementById('promoModalVideo');
+        var inlineVideo = document.getElementById('promoInlineVideo');
+        var openBtn = document.getElementById('playPromoLightboxBtn');
+        var expandBtn = document.getElementById('openPromoModalBtn');
+        var closeBtn = document.getElementById('closePromoVideoModal');
+        if (!modal || !modalVideo) return;
+
+        function openModal() {
+          if (inlineVideo && !inlineVideo.paused) inlineVideo.pause();
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          modalVideo.play().catch(function () {});
+        }
+        function closeModal() {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+          modalVideo.pause();
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (expandBtn) expandBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+      })();
+
+
+      // Fallback animated canvas reel if promo-video.mp4 fails to load (e.g., direct file:// open)
+      (function initPromoFallback() {
+        var inlineVideo = document.getElementById('promoInlineVideo');
+        var modalVideo = document.getElementById('promoModalVideo');
+        var hint = document.getElementById('promoVideoHint');
+        if (!inlineVideo) return;
+
+        function attachErrorFallback(videoEl) {
+          if (!videoEl) return;
+          videoEl.addEventListener('error', function () {
+            if (videoEl.dataset.fallbackApplied) return;
+            videoEl.dataset.fallbackApplied = '1';
+            var parent = videoEl.parentElement;
+            if (!parent) return;
+            var canvas = document.createElement('canvas');
+            canvas.width = 1280;
+            canvas.height = 720;
+            canvas.className = 'w-full h-full object-cover';
+            videoEl.replaceWith(canvas);
+            var ctx = canvas.getContext('2d');
+            var slides = [
+              { title: 'Raed Agency', sub: 'SEO • الحملات الإعلانية • تصميم المتاجر', badge: 'نمو رقمي متكامل', accent: '#38bdf8' },
+              { title: 'تصدر نتائج جوجل', sub: 'تدقيق Search Console • أرشفة • محتوى SEO', badge: '+165% ظهور عضوي', accent: '#34d399' },
+              { title: 'حملات بعائد أعلى', sub: 'تيك توك • سناب • ميتا • تحسين التحويل', badge: 'ROAS 5.4x', accent: '#fbbf24' }
+            ];
+            var start = performance.now();
+            function drawFrame(now) {
+              var elapsed = (now - start) / 1000;
+              var idx = Math.floor(elapsed / 3.2) % slides.length;
+              var s = slides[idx];
+              var grad = ctx.createLinearGradient(0, 0, 1280, 720);
+              grad.addColorStop(0, '#060b19');
+              grad.addColorStop(0.55, '#0f172a');
+              grad.addColorStop(1, '#072642');
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, 1280, 720);
+
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+              ctx.beginPath();
+              ctx.arc(980 + Math.sin(elapsed) * 40, 190, 210, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.direction = 'rtl';
+              var prog = (elapsed % 3.2) / 3.2;
+
+              // Subtle animated grid
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+              ctx.lineWidth = 1;
+              for (var gx = 0; gx < 1280; gx += 64) {
+                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 720); ctx.stroke();
+              }
+              for (var gy = 0; gy < 720; gy += 64) {
+                ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1280, gy); ctx.stroke();
+              }
+
+              // Badge pill
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+              ctx.strokeStyle = s.accent;
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.roundRect(450, 175, 380, 62, 31);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = s.accent;
+              ctx.font = '700 30px "Cairo", "Noto Sans Arabic", Tahoma, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(s.badge, 640, 206);
+
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '900 76px "Cairo", "Noto Sans Arabic", Tahoma, sans-serif';
+              ctx.fillText(s.title, 640, 335);
+
+              ctx.fillStyle = '#e2e8f0';
+              ctx.font = '700 34px "Cairo", "Noto Sans Arabic", Tahoma, sans-serif';
+              ctx.fillText(s.sub, 640, 425);
+
+              ctx.fillStyle = '#fbbf24';
+              ctx.font = '700 28px "Cairo", "Noto Sans Arabic", Tahoma, sans-serif';
+              ctx.fillText('Raed Agency — سابق وتميز معنا', 640, 535);
+
+              // Bottom progress bar
+              ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+              ctx.beginPath();
+              ctx.roundRect(140, 635, 1000, 14, 7);
+              ctx.fill();
+              ctx.fillStyle = s.accent;
+              ctx.beginPath();
+              ctx.roundRect(140, 635, 1000 * prog, 14, 7);
+              ctx.fill();
+              requestAnimationFrame(drawFrame);
+            }
+            requestAnimationFrame(drawFrame);
+            if (hint) {
+              hint.textContent = 'تم تفعيل العرض التفاعلي التلقائي لعدم العثور على promo-video.mp4 في نفس المجلد.';
+            }
+          }, true);
+        }
+        attachErrorFallback(inlineVideo);
+        attachErrorFallback(modalVideo);
+      })();
+
+
+      (function kickAutoplay() {
+        var v = document.getElementById('promoInlineVideo');
+        if (!v || v.tagName !== 'VIDEO') return;
+        v.muted = true;
+        v.play().catch(function () {});
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && v.tagName === 'VIDEO') {
+                v.muted = true;
+                v.play().catch(function () {});
+              }
+            });
+          }, { threshold: 0.25 });
+          io.observe(v);
+        }
       })();
 
     })();
