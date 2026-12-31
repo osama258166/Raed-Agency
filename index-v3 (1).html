@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raed Agency | رائد للخدمات الرقمية والتسويقية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #060b19;
+      color: #f8fafc;
+      scroll-behavior: smooth;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Space & Ramadan Accents Background */
+    .bg-animated-space {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.12), transparent 42%),
+        #060b19;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .bg-orb--blue {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.85), transparent 70%);
+      animation: orbFloatA 16s ease-in-out infinite alternate;
+    }
+
+    .bg-orb--amber {
+      width: 420px;
+      height: 420px;
+      bottom: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.52), transparent 70%);
+      animation: orbFloatB 20s ease-in-out infinite alternate;
+    }
+
+    .bg-grid-drift {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.85), transparent 80%);
+      animation: gridShift 28s linear infinite;
+    }
+
+    @keyframes orbFloatA {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-70px, 90px, 0) scale(1.15); }
+    }
+
+    @keyframes orbFloatB {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(85px, -75px, 0) scale(1.12); }
+    }
+
+    @keyframes gridShift {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(56px, 56px, 0); }
+    }
+
+    @keyframes tickerMove {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-orb--blue, .bg-orb--amber, .bg-grid-drift, .ticker-track { animation: none; }
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-4px);
+    }
+    .ramadan-card {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85) 55%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .ramadan-card:hover {
+      border-color: rgba(251, 191, 36, 0.75);
+      transform: translateY(-4px);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 20% 30%, rgba(29, 78, 216, 0.22), transparent 55%),
+                  radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.12), transparent 50%);
+    }
+    .wa-pulse { animation: pulse-wa 2s infinite; }
+    @keyframes pulse-wa {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .filter-btn.active, .dept-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    .srv-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      place-items: center;
+      padding: 16px;
+    }
+    .srv-modal.is-open { display: grid; }
+    .srv-modal__backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(6px);
+    }
+    .srv-modal__box {
+      position: relative;
+      z-index: 1;
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1326;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <div class="bg-animated-space" aria-hidden="true">
+    <div class="bg-orb bg-orb--blue"></div>
+    <div class="bg-orb bg-orb--amber"></div>
+    <div class="bg-grid-drift"></div>
+  </div>
+
+  <!-- Top Offers Ticker -->
+  <div class="bg-gradient-to-l from-amber-500/20 via-blue-600/25 to-cyan-500/20 border-b border-amber-400/25 overflow-hidden py-2 text-xs sm:text-sm">
+    <div class="ticker-track gap-10 whitespace-nowrap font-bold text-amber-200">
+      <span><i class="fas fa-moon ml-1 text-amber-400"></i> عروض رمضان المبارك: خصم حتى 25% على باقات السوشيال والـ SEO</span>
+      <span><i class="fas fa-bolt ml-1 text-cyan-300"></i> عرض إطلاق المتاجر: تصميم متجر سلة أو زد + تهيئة SEO أولية</span>
+      <span><i class="fas fa-gift ml-1 text-amber-400"></i> هدية مجانية: تدقيق Search Console مع باقة الـ SEO الاحترافية</span>
+      <span><i class="fas fa-moon ml-1 text-amber-400"></i> عروض رمضان المبارك: خصم حتى 25% على باقات السوشيال والـ SEO</span>
+      <span><i class="fas fa-bolt ml-1 text-cyan-300"></i> عرض إطلاق المتاجر: تصميم متجر سلة أو زد + تهيئة SEO أولية</span>
+      <span><i class="fas fa-gift ml-1 text-amber-400"></i> هدية مجانية: تدقيق Search Console مع باقة الـ SEO الاحترافية</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-blue-900/40 bg-[#060b19]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-lg shadow-blue-900/20 flex items-center justify-center">
+          <img src="3YI4vx9OK5HzxVK44JgOBvNbslMeduY740Lo2C9H.png"
+               alt="Raed Agency Logo"
+               class="h-9 sm:h-10 w-auto object-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-blue-900 font-black text-lg tracking-wide">Raed Agency</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-200">
+        <a href="#home" class="hover:text-blue-400 transition">الرئيسية</a>
+        <a href="#offers" class="text-amber-300 hover:text-amber-200 transition">العروض ورمضان</a>
+        <a href="#departments" class="hover:text-blue-400 transition">الأقسام</a>
+        <a href="#portfolio" class="hover:text-blue-400 transition">معرض الأعمال</a>
+        <a href="#packages" class="hover:text-blue-400 transition">الباقات</a>
+        <a href="#testimonials" class="hover:text-blue-400 transition">آراء العملاء</a>
+        <a href="#contact" class="hover:text-blue-400 transition">تواصل معنا</a>
+      </nav>
+
+      <a href="https://wa.me/966579612463?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Raed%20Agency%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85"
+         target="_blank" rel="noopener noreferrer"
+         class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
+        <i class="fab fa-whatsapp text-base"></i>
+        <span>اطلب استشارة</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative hero-glow pt-12 pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold mb-5">
+          <i class="fas fa-moon"></i>
+          موسم العروض والتميز الرقمي — Raed Agency
+        </span>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5">
+          وكالة <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-cyan-300 to-blue-400">Raed Agency</span>
+          <br />
+          للخدمات الرقمية والتسويقية
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          نساعد الشركات والمتاجر الإلكترونية في السعودية على النمو والمنافسة عبر حلول SEO، الحملات الإعلانية، الموشن جرافيك، إدارة السوشيال ميديا، وتصميم وبرمجة المتاجر والمواقع.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#offers" class="bg-gradient-to-l from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 font-black px-7 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/25">
+            استكشف عروض رمضان
+          </a>
+          <a href="#portfolio" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl transition shadow-lg shadow-blue-600/30">
+            تصفح أعمال الأقسام
+          </a>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-blue-500/30 shadow-2xl shadow-blue-950/60 max-w-6xl mx-auto bg-slate-900">
+        <img src="qYNGhAuP9athdmm34TUESDwUCt30pOFjuH8VtWpX_2.jpg"
+             alt="بانر دروات رائد - سابق وتميز معنا"
+             loading="lazy"
+             class="w-full h-auto object-cover block"
+             onerror="this.parentElement.style.display='none';" />
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mt-10">
+        <div class="glass-card rounded-2xl p-5 text-center transition">
+          <div class="text-2xl sm:text-3xl font-black text-blue-400">+9</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">أقسام متخصصة</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transition">
+          <div class="text-2xl sm:text-3xl font-black text-amber-300">+36</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">دراسة حالة وعمل منجز</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transition">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">24/7</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">دعم ومتابعة مستمرة</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transition">
+          <div class="text-2xl sm:text-3xl font-black text-cyan-300">5.0</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">تقييم رضا العملاء</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers & Ramadan Section -->
+  <section id="offers" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-4">
+          <i class="fas fa-star-and-crescent"></i>
+          عروض محدودة وباقات موسمية
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">العروض الخاصة وعروض رمضان</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">باقات مصممة لرفع المبيعات في ذروة المواسم الرمضانية مع وفورات واضحة وتسليم سريع</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="ramadan-card rounded-3xl p-7 flex flex-col transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">عرض رمضان - 25%</span>
+            <i class="fas fa-moon text-amber-300 text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-black mb-2">باقة نمو رمضان المتكاملة</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">مثالية للمتاجر التي تستهدف مضاعفة الطلبات خلال الشهر الكريم.</p>
+          <ul class="space-y-2.5 text-sm text-slate-200 mb-6 flex-1">
+            <li><i class="fas fa-check text-amber-400 ml-2"></i>إدارة حملات تيك توك وسناب الرمضانية</li>
+            <li><i class="fas fa-check text-amber-400 ml-2"></i>12 بنر عرض رمضاني متجاوب للمتجر</li>
+            <li><i class="fas fa-check text-amber-400 ml-2"></i>تحسين عناوين ووصف المنتجات الأكثر طلباً</li>
+          </ul>
+          <a href="https://wa.me/966579612463?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%86%D9%85%D9%88%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 rounded-xl text-center transition">
+            احجز عرض رمضان الآن
+          </a>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 flex flex-col transition border-cyan-400/35">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">الأكثر طلباً</span>
+            <i class="fas fa-store text-cyan-300 text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-black mb-2">عرض إطلاق المتجر الذكي</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">انطلاق سريع لمتجرك على سلة أو زد جاهز لاستقبال الطلبات.</p>
+          <ul class="space-y-2.5 text-sm text-slate-200 mb-6 flex-1">
+            <li><i class="fas fa-check text-cyan-400 ml-2"></i>تصميم وتنسيق واجهة المتجر والهوية</li>
+            <li><i class="fas fa-check text-cyan-400 ml-2"></i>إعدادات SEO الأساسية وربط الواتساب</li>
+            <li><i class="fas fa-check text-cyan-400 ml-2"></i>إرشاد تفعيل التقسيط (تابي وتمارا)</li>
+          </ul>
+          <a href="https://wa.me/966579612463?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl text-center transition">
+            اطلب العرض الآن
+          </a>
+        </div>
+
+        <div class="ramadan-card rounded-3xl p-7 flex flex-col transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">محتوى + أرشفة</span>
+            <i class="fas fa-magnifying-glass-chart text-emerald-300 text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-black mb-2">باقة السحور والظهور في جوجل</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">بناء زيارات عضوية مستدامة تستمر معك بعد انتهاء الموسم.</p>
+          <ul class="space-y-2.5 text-sm text-slate-200 mb-6 flex-1">
+            <li><i class="fas fa-check text-emerald-400 ml-2"></i>فحص Search Console وضبط robots.txt</li>
+            <li><i class="fas fa-check text-emerald-400 ml-2"></i>6 مقالات SEO متخصصة + ربط داخلي</li>
+            <li><i class="fas fa-check text-emerald-400 ml-2"></i>تقرير ترتيب وخطة توسع شهرية</li>
+          </ul>
+          <a href="https://wa.me/966579612463?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AD%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D8%B8%D9%87%D9%88%D8%B1%20%D9%81%D9%8A%20%D8%AC%D9%88%D8%AC%D9%84"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 rounded-xl text-center transition">
+            احجز الباقة الآن
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Departments -->
+  <section id="departments" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">أقسامنا المتخصصة</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">اضغط على أي قسم للانتقال مباشرة إلى أعماله الموسّعة في معرض الأعمال</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="#portfolio" data-jump-dept="uiux" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-bezier-curve"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الـ UI/UX</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">تصميم واجهات وتجارب مستخدم جذابة وسهلة الاستخدام ترفع معدل التحويل والمبيعات.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="copywriting" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-cyan-600/20 text-cyan-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-pen-nib"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الكوبي رايتينج</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">صياغة نصوص إعلانية ومحتوى تسويقي مقنع يبرز قيمة منتجاتك ويحفز العميل على الشراء.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="seo" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-magnifying-glass-chart"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الـ SEO</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">تحسين ظهور متجرك وموقعك في الصفحات الأولى لمحركات البحث وجلب زيارات مجانية مستهدفة.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="account" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-user-tie"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الاكاونت مانجر</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">إدارة ومتابعة دقيقة لحسابات العملاء وتنسيق الخطط والتقارير لضمان تحقيق الأهداف.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="social" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-bullhorn"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم السوشيال ميديا و الميديا باينج</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">إدارة حسابات التواصل الاجتماعي وإطلاق حملات إعلانية مدفوعة بأعلى عائد على الإنفاق.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="video" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-film"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الـ Video Production</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">إنتاج فيديوهات احترافية ومقاطع موشن جرافيك إبداعية لعرض المنتجات والخدمات.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="graphic" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-palette"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الجرافيك</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">تصميم الهويات البصرية، البنرات الدعائية للمتاجر، وتصاميم السوشيال ميديا باحترافية.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="sales" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-orange-600/20 text-orange-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-handshake"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم الـ Sales</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">تحويل الاستفسارات إلى مبيعات فعلية وبناء علاقات طويلة الأمد مع العملاء.</p>
+        </a>
+        <a href="#portfolio" data-jump-dept="dev" class="glass-card rounded-2xl p-6 transition block">
+          <div class="w-12 h-12 rounded-xl bg-sky-600/20 text-sky-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-code"></i></div>
+          <h3 class="text-xl font-bold mb-2">قسم البرمجة</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">تطوير المواقع والمتاجر الإلكترونية (سلة، زد، شوبيفاي، ووردبريس، وبرمجة خاصة).</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expanded Portfolio Section (Rendered cleanly with 4 works per department) -->
+  <section id="portfolio" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-700/40 text-cyan-300 text-xs sm:text-sm font-semibold mb-4">
+          <i class="fas fa-layer-group"></i>
+          36 نموذج عمل ودراسة حالة
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">معرض أعمال الأقسام</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">4 أعمال تفصيلية في كل قسم مع النتائج المحققة</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="tablist">
+        <button type="button" class="dept-tab active px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold transition" data-dept="all">كل الأقسام (9)</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="uiux">UI/UX</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="copywriting">الكوبي رايتينج</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="seo">SEO</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="account">الاكاونت مانجر</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="social">السوشيال والميديا باينج</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="video">Video Production</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="graphic">الجرافيك</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="sales">Sales</button>
+        <button type="button" class="dept-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-bold text-slate-300 transition" data-dept="dev">البرمجة</button>
+      </div>
+
+      <div id="portfolio-sections" class="space-y-10"></div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">الباقات والخدمات المميزة</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">اضغط على أي كارت لعرض الشرح الكامل وخطوات التنفيذ والضمانات، أو اطلب مباشرة عبر واتساب</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <button type="button" class="filter-btn active px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-sm font-bold transition" data-filter="all">الكل (16)</button>
+        <button type="button" class="filter-btn px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-sm font-bold text-slate-300 transition" data-filter="marketing">التسويق و SEO (5)</button>
+        <button type="button" class="filter-btn px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-sm font-bold text-slate-300 transition" data-filter="stores">تصميم المتاجر والبرمجة (7)</button>
+        <button type="button" class="filter-btn px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-sm font-bold text-slate-300 transition" data-filter="design">التصميم والموشن (2)</button>
+        <button type="button" class="filter-btn px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/80 text-sm font-bold text-slate-300 transition" data-filter="business">خدمات الأعمال (2)</button>
+      </div>
+
+      <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">آراء عملائنا</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">تجارب حقيقية لعملائنا في المملكة العربية السعودية بعد العمل مع Raed Agency</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="text-amber-400 text-sm mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">«تعامل راقٍ وسرعة في التنفيذ. صمموا لنا متجر سلة وربطوا تابي وتمارا خلال وقت قياسي، وارتفعت المبيعات من أول شهر.»</p>
+          <div class="font-bold text-sm">خالد العتيبي — الرياض</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="text-amber-400 text-sm mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">«خدمة الـ SEO عندهم فرقت معنا بشكل واضح جداً. كلماتنا الأساسية صارت في الصفحة الأولى وزادت الزيارات العضوية.»</p>
+          <div class="font-bold text-sm">سارة القحطاني — جدة</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="text-amber-400 text-sm mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">«الحملات الإعلانية كانت مستهدفة بدقة عالية والعائد ممتاز مقارنة بالميزانية، والتقارير الأسبوعية واضحة ومفصلة.»</p>
+          <div class="font-bold text-sm">فهد الدوسري — الدمام</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="text-cyan-400 text-sm font-bold">تواصل معنا</div>
+          <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+            جاهز لنقل مشروعك إلى <span class="text-blue-500">المستوى التالي؟</span>
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            املأ النموذج وسيقوم فريق <strong class="text-white">Raed Agency</strong> بالتواصل معك خلال ساعات لتقديم خطة عمل مخصصة.
+          </p>
+          <div class="space-y-3 text-sm text-slate-300">
+            <div><strong class="text-white">الموقع:</strong> المملكة العربية السعودية - الرياض</div>
+            <div><strong class="text-white">البريد:</strong> <span dir="ltr">info@raedagency.com</span></div>
+            <div><strong class="text-white">واتساب:</strong> <span dir="ltr">+966 57 961 2463</span></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://wa.me/966579612463" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-emerald-400 text-emerald-400 flex items-center justify-center transition"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="انستغرام" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-pink-400 text-pink-400 flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="إكس" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-sky-400 text-sky-400 flex items-center justify-center transition"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-300 text-cyan-300 flex items-center justify-center transition"><i class="fab fa-tiktok"></i></a>
+            <a href="https://snapchat.com" target="_blank" rel="noopener noreferrer" aria-label="سناب شات" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-300 text-amber-300 flex items-center justify-center transition"><i class="fab fa-snapchat"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="لينكدإن" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-blue-400 text-blue-400 flex items-center justify-center transition"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-9 border border-blue-500/25">
+          <form id="raed-contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="full-name" class="block text-sm font-semibold text-slate-200 mb-2">الاسم الكامل</label>
+                <input id="full-name" type="text" required placeholder="مثال: عبدالله العتيبي" class="w-full rounded-xl bg-slate-950/75 border border-slate-700/80 px-4 py-3 text-sm text-white" />
+              </div>
+              <div>
+                <label for="phone-wa" class="block text-sm font-semibold text-slate-200 mb-2">رقم الجوال (واتساب)</label>
+                <input id="phone-wa" type="tel" dir="ltr" required placeholder="05XXXXXXXX" class="w-full rounded-xl bg-slate-950/75 border border-slate-700/80 px-4 py-3 text-sm text-white text-right" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="company-name" class="block text-sm font-semibold text-slate-200 mb-2">اسم الشركة / المشروع</label>
+                <input id="company-name" type="text" placeholder="اسم علامتك التجارية" class="w-full rounded-xl bg-slate-950/75 border border-slate-700/80 px-4 py-3 text-sm text-white" />
+              </div>
+              <div>
+                <label for="department-select" class="block text-sm font-semibold text-slate-200 mb-2">القسم المطلوب</label>
+                <select id="department-select" required class="w-full rounded-xl bg-slate-950/75 border border-slate-700/80 px-4 py-3 text-sm text-white">
+                  <option value="" selected disabled>اختر الخدمة أو العرض...</option>
+                  <option value="عرض رمضان - باقة نمو رمضان المتكاملة">عرض رمضان - باقة نمو رمضان المتكاملة</option>
+                  <option value="قسم الـ UI/UX">قسم الـ UI/UX</option>
+                  <option value="قسم الكوبي رايتينج">قسم الكوبي رايتينج</option>
+                  <option value="قسم الـ SEO">قسم الـ SEO</option>
+                  <option value="قسم الاكاونت مانجر">قسم الاكاونت مانجر</option>
+                  <option value="قسم السوشيال ميديا والميديا باينج">قسم السوشيال ميديا والميديا باينج</option>
+                  <option value="قسم الـ Video Production">قسم الـ Video Production</option>
+                  <option value="قسم الجرافيك">قسم الجرافيك</option>
+                  <option value="قسم الـ Sales">قسم الـ Sales</option>
+                  <option value="قسم البرمجة">قسم البرمجة</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="project-details" class="block text-sm font-semibold text-slate-200 mb-2">تفاصيل مشروعك</label>
+              <textarea id="project-details" rows="4" placeholder="أخبرنا باختصار عن أهدافك وما تحتاجه..." class="w-full rounded-xl bg-slate-950/75 border border-slate-700/80 px-4 py-3 text-sm text-white resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-xl py-4 font-extrabold text-white text-base bg-gradient-to-l from-cyan-400 via-sky-500 to-blue-600 hover:brightness-110 transition">
+              إرسال الطلب الآن
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Service Modal -->
+  <div id="serviceModal" class="srv-modal" role="dialog" aria-modal="true" aria-labelledby="srvModalTitle">
+    <div class="srv-modal__backdrop" data-close-service-modal></div>
+    <div class="srv-modal__box">
+      <button type="button" id="srvModalClose" aria-label="إغلاق" class="float-left w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <span id="srvModalBadge" class="inline-block px-3 py-1 rounded-full bg-blue-950 text-blue-300 border border-blue-700/50 text-xs font-bold mb-3"></span>
+      <h3 id="srvModalTitle" class="text-2xl font-black text-white mb-2"></h3>
+      <p id="srvModalSummary" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
+          <h4 class="text-sm font-bold text-cyan-400 mb-2">ماذا ستحصل عليه؟</h4>
+          <ul id="srvModalDeliverables" class="list-disc pr-5 space-y-1.5 text-xs sm:text-sm text-slate-200"></ul>
+        </div>
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
+          <h4 class="text-sm font-bold text-amber-300 mb-2">خطوات التنفيذ والضمانات</h4>
+          <ul id="srvModalSteps" class="list-decimal pr-5 space-y-1.5 text-xs sm:text-sm text-slate-200"></ul>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950/90 border border-blue-500/25 p-4 space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+        <div><strong class="text-white">المدة التقديرية:</strong> <span id="srvModalTimeline"></span></div>
+        <div><strong class="text-white">مناسب لـ:</strong> <span id="srvModalAudience"></span></div>
+        <div><strong class="text-emerald-300">ميزة إضافية:</strong> <span id="srvModalGuarantee"></span></div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a id="srvModalWaBtn" target="_blank" rel="noopener noreferrer" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold py-3 px-4 rounded-xl text-center transition">
+          اطلب الخدمة عبر واتساب
+        </a>
+        <a id="srvModalMailBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold py-3 px-4 rounded-xl text-center transition">
+          طلب عبر البريد
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[82vh] overflow-hidden border border-blue-500/35 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-[#070e21]/90">
+        <h3 id="legal-modal-title" class="text-lg sm:text-xl font-black text-white">الصفحة التعريفية</h3>
+        <button id="legal-modal-close" type="button" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#072642]/95 backdrop-blur-md text-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+        <!-- Column 1: Brand & Intro -->
+        <div class="space-y-4">
+          <div class="inline-flex bg-white rounded-xl px-3 py-1.5 shadow-md">
+            <img src="3YI4vx9OK5HzxVK44JgOBvNbslMeduY740Lo2C9H.png" alt="Raed Agency" class="h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden text-blue-950 font-black text-lg">Raed Agency</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+            أنت بحاجة إلى أفضل وكالة تسويق إلكتروني وخدمات رقمية... لذا نحن هنا في <strong class="text-white">Raed Agency</strong> المنصة الرائدة في مجال التجارة الإلكترونية والتسويق الرقمي، نقدم كافة الخدمات التسويقية والبرمجية بنظام احترافي عبر فريق عمل متخصص.
+          </p>
+        </div>
+
+        <!-- Column 2: Contact Info & Business Verification -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-white pb-2 border-b-2 border-amber-400/80 inline-block">معلومات الاتصال</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+            <li class="flex items-center justify-between gap-2">
+              <span dir="ltr" class="font-semibold text-white">+966 57 961 2463</span>
+              <i class="fas fa-phone text-cyan-300"></i>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <a href="mailto:info@raedagency.com" dir="ltr" class="font-semibold text-white hover:text-amber-300 transition">info@raedagency.com</a>
+              <i class="fas fa-envelope text-cyan-300"></i>
+            </li>
+            <li class="flex items-start justify-between gap-2">
+              <span class="text-slate-200 leading-relaxed">المملكة العربية السعودية — الرياض</span>
+              <i class="fas fa-location-dot text-cyan-300 mt-1"></i>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <div class="text-xs font-bold text-amber-300 mb-2">منصة الأعمال (توثيق رسمي)</div>
+            <div class="inline-flex items-center gap-3 bg-slate-950/70 border border-emerald-400/35 rounded-xl px-3.5 py-2.5">
+              <div class="w-12 h-12 rounded-lg bg-white text-slate-950 flex flex-col items-center justify-center shrink-0">
+                <i class="fas fa-shield-check text-emerald-600 text-lg"></i>
+                <span class="text-[9px] font-black leading-none mt-0.5">موثق</span>
+              </div>
+              <div class="text-xs leading-snug">
+                <div class="text-emerald-300 font-bold">موثق في منصة الأعمال</div>
+                <div class="text-slate-300 mt-0.5">رقم التوثيق: <span dir="ltr" class="font-mono font-bold text-white">0000142891</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Quick Links & Social Media -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-white pb-2 border-b-2 border-amber-400/80 inline-block">روابط سريعة</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li><button type="button" data-legal-page="about" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> من نحن</button></li>
+            <li><a href="#departments" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> الأقسام المتخصصة</a></li>
+            <li><a href="#packages" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> الباقات والخدمات</a></li>
+            <li><a href="#contact" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> اتصل بنا</a></li>
+          </ul>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <a href="https://wa.me/966579612463" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-emerald-400 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://snapchat.com" target="_blank" rel="noopener noreferrer" aria-label="سناب شات" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-amber-300 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-snapchat"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="إكس" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-sky-400 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="انستغرام" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-pink-400 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-cyan-300 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-tiktok"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="لينكدإن" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-blue-400 text-slate-900 flex items-center justify-center text-xs transition"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 4: Our Services -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-white pb-2 border-b-2 border-amber-400/80 inline-block">خدماتنا</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li><a href="#packages" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> إدارة الحملات الإعلانية</a></li>
+            <li><a href="#departments" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> تحسين محركات البحث SEO</a></li>
+            <li><a href="#packages" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> إدارة حسابات التواصل الاجتماعي</a></li>
+            <li><a href="#portfolio" class="hover:text-amber-300 transition inline-flex items-center gap-1.5"><i class="fas fa-angles-left text-[10px] text-cyan-300"></i> تصميم وبرمجة المتاجر والمواقع</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="border-t border-slate-700/60 bg-[#051b30]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-legal-page="privacy" class="hover:text-amber-300 transition">سياسة الخصوصية</button>
+          <span class="text-slate-500">|</span>
+          <button type="button" data-legal-page="terms" class="hover:text-amber-300 transition">الشروط والأحكام</button>
+          <span class="text-slate-500">|</span>
+          <button type="button" data-legal-page="refund" class="hover:text-amber-300 transition">سياسة الاسترجاع</button>
+          <span class="text-slate-500">|</span>
+          <button type="button" data-legal-page="faq" class="hover:text-amber-300 transition">الأسئلة الشائعة</button>
+        </div>
+        <p class="text-center">جميع الحقوق محفوظة © 2026 <span class="text-amber-300 font-bold">Raed Agency</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/966579612463?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Raed%20Agency"
+     target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"
+     class="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 text-white flex items-center justify-center text-3xl shadow-xl wa-pulse transition">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    (function () {
+      var WA_NUMBER = '966579612463';
+      var CONTACT_EMAIL = 'info@raedagency.com';
+
+      var PORTFOLIO_DATA = [
+        {
+          dept: 'uiux', title: 'أعمال قسم الـ UI/UX', cta: 'اطلب تصميم واجهة',
+          items: [
+            { title: 'إعادة تصميم تجربة سلة «واحة العود»', desc: 'تبسيط خطوات الدفع وتنظيم الفلاتر العطرية وإبراز عروض الأطقم.', result: '+38% في معدل إتمام الطلب' },
+            { title: 'واجهة حجز مواعيد «عيادات نبض»', desc: 'نظام حجوزات سريع بـ 3 نقرات مع بطاقات أطباء واضحة.', result: 'تقليل زمن الحجز إلى 42 ثانية' },
+            { title: 'صفحة إطلاق باقة «سحابة الأعمال»', desc: 'مقارنة تفاعلية للباقات وحاسبة توفير فورية.', result: '2.9x ارتفاع في طلبات التجربة' },
+            { title: 'لوحة تحكم اشتراكات «مُيسّر»', desc: 'إعادة هيكلة الفواتير والتجديد التلقائي بوضوح بصري.', result: '-24% في تذاكر الدعم الفني' }
+          ]
+        },
+        {
+          dept: 'copywriting', title: 'أعمال قسم الكوبي رايتينج', cta: 'اطلب صياغة محتوى',
+          items: [
+            { title: 'سلسلة نصوص «قوة القهوة المختصة»', desc: '18 زاوية إعلانية لسناب وتيك توك تركز على المحصول السعودي.', result: 'CTR وصل إلى 4.6%' },
+            { title: 'إعادة كتابة 240 منتجاً لمتجر إلكترونيات', desc: 'تحويل المواصفات إلى فوائد عملية واضحة مع ضمان.', result: '+29% في متوسط قيمة السلة' },
+            { title: 'حملة رسائل واتساب وCRM للمواسم', desc: 'سيناريو استرجاع السلال المتروكة وعروض كبار العملاء.', result: 'استرجاع 22% من السلال' },
+            { title: 'صفحة هبوط لبرنامج تدريبي B2B', desc: 'صياغة عناوين إقناع وأسئلة شائعة تعالج الاعتراضات.', result: '+47% في تسجيلات الشركات' }
+          ]
+        },
+        {
+          dept: 'seo', title: 'أعمال قسم الـ SEO', cta: 'اطلب تدقيق SEO',
+          items: [
+            { title: 'أرشفة وتصحيح متجر «سوبر ستور» الرقمي', desc: 'ضبط robots.txt وهيكلة الروابط وتسريع صفحات الاشتراكات.', result: '+165% في الظهور خلال 90 يوماً' },
+            { title: 'عناقيد محتوى لمتجر عناية بالبشرة', desc: 'بناء 45 مقالاً وأدلة شراء مرتبطة داخلياً.', result: '34 كلمة في المراكز 1–3' },
+            { title: 'تصدر البحث المحلي لـ «مغاسل نُخبة»', desc: 'تحسين ملفات Google Business لـ 7 فروع في الرياض وجدة.', result: '+74% في مكالمات الفروع' },
+            { title: 'تنظيف صفحات مكررة لمنصة أثاث', desc: 'تطبيق Canonical وSchema للمنتجات والتقييمات.', result: '+58% في الزيارات العضوية' }
+          ]
+        },
+        {
+          dept: 'account', title: 'أعمال قسم الاكاونت مانجر', cta: 'اطلب إدارة حساب',
+          items: [
+            { title: 'إدارة دورة إطلاق «دار أزياء سدن»', desc: 'تنسيق التصميم والبرمجة والمحتوى والإعلانات أسبوعياً.', result: 'تسليم قبل الموعد بـ 4 أيام' },
+            { title: 'لوحة متابعة شهرية لمجموعة مطاعم', desc: 'توحيد مؤشرات الفروع والمنصات في تقرير تنفيذي واحد.', result: 'تجديد سنوي بنسبة 100%' },
+            { title: 'غرفة عمليات المواسم ورمضان', desc: 'تجهيز المخزون الإعلاني والبنرات لـ 12 متجراً شريكاً.', result: 'صفر توقفات خلال الذروة' },
+            { title: 'خطة تعافٍ لمتجر بطيء النمو', desc: 'إعادة ترتيب الأولويات بين السيو والتحويل والإعلانات.', result: 'عودة الربحية خلال 35 يوماً' }
+          ]
+        },
+        {
+          dept: 'social', title: 'أعمال قسم السوشيال ميديا و الميديا باينج', cta: 'اطلب حملة إعلانية',
+          items: [
+            { title: 'توسيع مبيعات متجر «تيربو ستور»', desc: 'اختبار إبداعي وإعادة استهداف للجمهور السعودي.', result: 'ROAS 5.4x وخفض CPA بنسبة 31%' },
+            { title: 'تقويم محتوى «مِرساة للقهوة»', desc: '30 منشوراً وريلز شهرياً مع تفاعل مجتمعي.', result: '+48 ألف متابع عضوي' },
+            { title: 'حملة طلبات B2B لشركة «مُعدّات الخليج»', desc: 'هيكلة الكلمات السلبية وصفحات العروض.', result: '+110 طلب عرض سعر شهرياً' },
+            { title: 'حملة إطلاق عطر رمضاني', desc: 'دمج إعلانات تيك توك مع كود خصم مؤقت للعملاء الجدد.', result: 'بيع 1,800 عبوة في 14 يوماً' }
+          ]
+        },
+        {
+          dept: 'video', title: 'أعمال قسم الـ Video Production', cta: 'اطلب إنتاج فيديو',
+          items: [
+            { title: 'فيديو تعريفي لمنصة «حصاد المالية»', desc: 'موشن جرافيك 60 ثانية بتعليق صوتي سعودي.', result: 'نسبة إكمال مشاهدة 78%' },
+            { title: 'حزمة 6 مقاطع «تجربة فك الصندوق»', desc: 'مقاطع UGC عمودية لمنتجات العناية والهدايا.', result: '+63% في نقرات الشراء' },
+            { title: 'فيلم إطلاق «مجموعة الشتاء»', desc: 'إخراج بصري وتلوين سينمائي للمنتجات.', result: '+1.2M مشاهدة في أسبوعين' },
+            { title: 'سلسلة شروحات سريعة لمتجر رقمي', desc: 'فيديوهات 20 ثانية توضح طريقة التفعيل والضمان.', result: '-40% في أسئلة ما قبل الشراء' }
+          ]
+        },
+        {
+          dept: 'graphic', title: 'أعمال قسم الجرافيك', cta: 'اطلب تصميم هوية أو بنرات',
+          items: [
+            { title: 'هوية متكاملة لعلامة «قِوام»', desc: 'شعار، دليل ألوان وخطوط، وتغليف جاهز للطباعة.', result: 'اعتماد الهوية في 4 فروع' },
+            { title: 'سلسلة بنرات عروض «كيلر ستور»', desc: 'بنرات هيرو ومربعات أقسام متجاوبة.', result: '+44% في النقر على العروض' },
+            { title: 'تصميم عبوات «ريري جلو» للعناية', desc: 'توزيع بصري أنيق يرفع القيمة المدركة.', result: 'نفاد الدفعة الأولى في 10 أيام' },
+            { title: 'كتيب عروض رمضان الرقمي', desc: 'قوالب سوشيال وستوري متناسقة لـ 30 يوماً.', result: '+55% في حفظ ومشاركة العروض' }
+          ]
+        },
+        {
+          dept: 'sales', title: 'أعمال قسم الـ Sales', cta: 'اطلب خطة مبيعات',
+          items: [
+            { title: 'سكربت متابعة واتساب لوكالة عقارية', desc: 'مراحل تأهيل العملاء وتحويل الاستفسار إلى معاينة.', result: '+36% في نسبة الإغلاق' },
+            { title: 'هيكلة باقات الشركات لـ «أفق التقنية»', desc: 'عروض متدرجة لرفع متوسط قيمة العقد.', result: '+52% في متوسط قيمة الصفقة' },
+            { title: 'نظام متابعة ما بعد البيع', desc: 'رسائل ترقية وضمان ممدد للمشترين.', result: '+27% في الطلبات المتكررة' },
+            { title: 'تدريب فريق الرد السريع لمتجر إلكتروني', desc: 'قوالب معالجة الاعتراضات والسعر والشحن.', result: 'تقليل زمن الرد إلى دقيقتين' }
+          ]
+        },
+        {
+          dept: 'dev', title: 'أعمال قسم البرمجة', cta: 'اطلب تطوير موقع أو متجر',
+          items: [
+            { title: 'إضافات واجهة مخصصة لمتجر «سوبر ستور»', desc: 'شريط إعلاني متحرك وعداد مشاهدات حي وزر واتساب عائم.', result: 'سرعة تحميل ممتازة' },
+            { title: 'بوابة طلبات وتسليم رقمي مؤتمتة', desc: 'لوحة إدارة للطلبات والفواتير مع إشعارات فورية.', result: 'توفير 18 ساعة عمل أسبوعياً' },
+            { title: 'موقع تعريفي ثنائي اللغة', desc: 'بنية RTL/LTR نظيفة مع Schema كامل.', result: '+91 في Core Web Vitals' },
+            { title: 'حاسبة باقات تفاعلية لمتجر خدمات', desc: 'توليد عرض سعر فوري وإرساله عبر واتساب.', result: '+61% في إكمال نماذج الطلب' }
+          ]
+        }
+      ];
+
+      var portfolioContainer = document.getElementById('portfolio-sections');
+      portfolioContainer.innerHTML = PORTFOLIO_DATA.map(function (sec) {
+        var cards = sec.items.map(function (it) {
+          return (
+            '<div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-5">' +
+              '<h4 class="font-bold text-base mb-2">' + it.title + '</h4>' +
+              '<p class="text-slate-400 text-xs leading-relaxed mb-3">' + it.desc + '</p>' +
+              '<div class="text-xs font-bold text-emerald-400">النتيجة: ' + it.result + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        return (
+          '<div class="dept-showcase glass-card rounded-3xl p-6 sm:p-8 border border-blue-500/20" data-dept-section="' + sec.dept + '">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800/80">' +
+              '<h3 class="text-xl sm:text-2xl font-black">' + sec.title + '</h3>' +
+              '<a href="#contact" class="text-xs font-bold text-cyan-400 hover:underline">' + sec.cta + '</a>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + cards + '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      var PACKAGES = [
+        { id: 'ads-pro', category: 'marketing', img: '13.png', badge: 'أداء مدفوع', title: 'باقة الحملات الإعلانية الاحترافية', shortDesc: 'إدارة وتمويل حملاتك الإعلانية بدقة لتحقيق أفضل نتائج ومبيعات.', summary: 'إعداد وهيكلة وتحسين الحملات الإعلانية لتقليل تكلفة الطلب وزيادة العائد.', deliverables: ['تقسيم الجماهير واختبار زوايا إعلانية', 'مراجعة صفحات الهبوط ونقاط تسرب السلة', 'تقارير دورية بـ CTR وCPA والتحويل'], steps: ['تدقيق الحساب والبيكسل', 'إطلاق اختبارات إبداعية', 'تحسين يومي وإيقاف الهدر'], timeline: 'إطلاق خلال 48 ساعة', audience: 'المتاجر الجاهزة للتوسع المدفوع', guarantee: 'مراجعة أسبوعية شفافة للأرقام' },
+        { id: 'social-pro', category: 'marketing', img: '14.png', badge: 'إدارة حسابات', title: 'باقة السوشيال ميديا الاحترافية', shortDesc: 'إدارة شاملة للحسابات، خطة محتوى، وتصاميم تزيد التفاعل والولاء.', summary: 'إدارة متكاملة للحسابات بخطة محتوى شهرية وتصاميم متناسقة.', deliverables: ['تقويم محتوى شهري للمواسم والحملات', 'تصاميم هوية بصرية موحدة ونصوص دعائية', 'تحسين البايو والردود الجاهزة'], steps: ['دراسة المنافسين والجمهور', 'اعتماد التقويم الشهري', 'النشر والمتابعة والتفاعل'], timeline: 'خطة شهرية قابلة للتجديد', audience: 'العلامات التجارية والمتاجر', guarantee: 'تعديلات ضمن الخطة لضمان التناسق' },
+        { id: 'seo-pro', category: 'marketing', img: '12_1.png', badge: 'SEO تقني ومحتوى', title: 'باقة الـ SEO الاحترافية', shortDesc: 'تحسين محركات البحث بالكامل لرفع ترتيب متجرك في جوجل.', summary: 'تحسين شامل للأرشفة، robots.txt، الروابط الداخلية، وتهيئة الصفحات.', deliverables: ['تشخيص أخطاء Search Console وحل الفهرسة', 'ضبط robots.txt وCanonical والبيانات المهيكلة', 'خطة كلمات مفتاحية وتحسين الفئات'], steps: ['فحص تقني شامل', 'إصلاح الأرشفة والربط الداخلي', 'متابعة الكلمات والترتيب'], timeline: 'تقرير أولي خلال 3 أيام + متابعة شهرية', audience: 'المتاجر في السعودية والخليج', guarantee: 'تقرير موثق قبل وبعد التحسين' },
+        { id: 'seo-copy', category: 'marketing', img: '8.png', badge: 'محتوى وتحويل', title: 'كتابة وصف منتجات وفق SEO احترافي', shortDesc: 'أوصاف جذابة متوافقة مع السيو لرفع ظهور المنتجات وزيادة المبيعات.', summary: 'صياغة أوصاف منتجات تجمع بين الكلمات المفتاحية وعناصر الإقناع.', deliverables: ['بحث كلمات مفتاحية تجارية لكل منتج', 'عناوين جذابة + مقدمة + نقاط مميزات', 'تنسيق جاهز للنسخ مع أسئلة شائعة'], steps: ['جمع بيانات المنتج', 'صياغة هجينة (SEO + إقناع)', 'مراجعة وتنسيق نهائي'], timeline: 'من 24 إلى 72 ساعة', audience: 'متاجر الألعاب الرقمية والمنتجات الجاهزة', guarantee: 'محتوى أصلي خالٍ من النسخ' },
+        { id: 'seo-articles', category: 'marketing', img: '7.png', badge: 'محتوى عضوي', title: 'كتابة مقالات وفق SEO احترافي', shortDesc: 'مقالات حصرية ومستهدفة لكلمات مفتاحية تجلب زواراً مهتمين يومياً.', summary: 'مقالات متوافقة مع محركات البحث تجيب عن أسئلة جمهورك وتبني الثقة.', deliverables: ['تحليل نية البحث وعناوين H1/H2/H3', 'محتوى حصري مع روابط داخلية', 'ميتا تايتل وميتا دسكربشن جاهزين'], steps: ['تحديد العناقيد والكلمات', 'كتابة وتحرير المقال', 'تسليم جاهز للنشر'], timeline: 'من 2 إلى 5 أيام', audience: 'المدونات والمتاجر والشركات', guarantee: 'هيكلة بحثية تدعم الأرشفة السريعة' },
+        { id: 'salla', category: 'stores', img: '1.png', badge: 'تجارة إلكترونية', title: 'تصميم متجر إلكتروني على منصة سلة', shortDesc: 'تهيئة وتصميم متجر سلة احترافي مع ربط الدفع والشحن وتنسيق الواجهة.', summary: 'بناء وتخصيص متجر سلة متكامل مع تحسين تجربة الشراء وعناصر الثقة.', deliverables: ['تخصيص الثيم والبانرات', 'ربط الدفع والشحن والضريبة', 'إعدادات SEO الأساسية والواتساب'], steps: ['تحديد الهوية والأقسام', 'بناء الواجهة والربط', 'اختبار الشراء والتسليم'], timeline: 'من 3 إلى 7 أيام عمل', audience: 'رواد الأعمال في السعودية والخليج', guarantee: 'توافق كامل مع الجوال' },
+        { id: 'zid', category: 'stores', img: '2.png', badge: 'تجارة إلكترونية', title: 'تصميم متجر إلكتروني على منصة زد', shortDesc: 'بناء وتصميم متجر زد متكامل بتجربة شراء سلسة وهوية متناسقة.', summary: 'إطلاق متجر احترافي على زد مع تنظيم الأقسام وضبط إتمام الطلب.', deliverables: ['هيكلة الفئات وتنسيق الهوية', 'ربط الدفع والشحن والتطبيقات', 'فحص التجاوب على الجوال'], steps: ['هيكلة الكتالوج', 'تخصيص التصميم والربط', 'مراجعة الأداء النهائية'], timeline: 'من 4 إلى 8 أيام عمل', audience: 'المتاجر في السوق السعودي', guarantee: 'تجربة تصفح سلسة ومنظمة' },
+        { id: 'shopify', category: 'stores', img: '3.png', badge: 'تجارة إلكترونية', title: 'تصميم متجر إلكتروني على منصة شوبيفاي', shortDesc: 'إنشاء متاجر شوبيفاي عصرية سريعة ومهيأة للبيع المحلي والعالمي.', summary: 'تصميم متجر شوبيفاي يدعم البيع المحلي والدولي بتجربة حديثة.', deliverables: ['تخصيص قالب سريع وصفحات هبوط', 'إعداد العملات والشحن والضرائب', 'ضبط البكسل والتحليلات'], steps: ['اختيار وتهيئة القالب', 'ضبط الأسواق والعملات', 'اختبار الدفع والتتبع'], timeline: 'من 5 إلى 10 أيام عمل', audience: 'البراندات المحلية والعالمية', guarantee: 'جاهزية للتوسع الإقليمي والعالمي' },
+        { id: 'fathershops', category: 'stores', img: '4.png', badge: 'تجارة إلكترونية', title: 'تصميم متجر إلكتروني على منصة فاذر شوب', shortDesc: 'إعداد متجر فاذر شوب كامل وربط المنتجات والدفع باحترافية.', summary: 'تجهيز متجر فاذر شوب مع تنظيم الكتالوج وتجربة دفع مريحة.', deliverables: ['إعداد الواجهة والشعار والبانرات', 'إدخال المنتجات وربط الدفع', 'اختبار كامل لرحلة العميل'], steps: ['تجهيز الهوية والبنرات', 'إدخال المنتجات والربط', 'التشغيل والاختبار'], timeline: 'من 3 إلى 6 أيام عمل', audience: 'أصحاب المتاجر الباحثين عن إطلاق سريع', guarantee: 'إطلاق منظم بدون تعقيد' },
+        { id: 'wordpress', category: 'stores', img: '5.png', badge: 'تطوير ويب', title: 'تصميم متجر إلكتروني على ورد بريس', shortDesc: 'تطوير متاجر ووكومرس مرنة وسريعة مع حماية وتحسين أداء.', summary: 'متجر متكامل بـ WordPress وWooCommerce مع تحكم كامل.', deliverables: ['تنصيب وتخصيص قالب متجاوب', 'تحسين الأداء والكاش والأمان', 'ربط الدفع والشحن وSEO'], steps: ['إعداد البيئة والآمان', 'تطوير الواجهة والمنتجات', 'تحسين السرعة والتسليم'], timeline: 'من 7 إلى 14 يوم عمل', audience: 'المشاريع التي تحتاج مرونة عالية', guarantee: 'ملكية كاملة للنظام والملفات' },
+        { id: 'digital', category: 'stores', img: '6_1.png', badge: 'منتجات رقمية', title: 'تصميم متجر اشتراكات ومنتجات رقمية', shortDesc: 'تجهيز متاجر البطاقات والاشتراكات والمنتجات الرقمية بتنظيم قوي.', summary: 'واجهة مخصصة للألعاب الرقمية والحسابات والاشتراكات مع إبراز الضمان.', deliverables: ['تقسيم حسب المنصات والباقات', 'نماذج وصف وشروط ضمان واضحة', 'ربط التسليم والدعم عبر واتساب'], steps: ['تصنيف المنصات والباقات', 'بناء صفحات الثقة والضمان', 'تفعيل قنوات التسليم'], timeline: 'من 3 إلى 7 أيام عمل', audience: 'متاجر الحسابات والاشتراكات', guarantee: 'وضوح عالٍ يقلل الاعتراضات' },
+        { id: 'custom', category: 'stores', img: '6.png', badge: 'هندسة برمجية', title: 'تصميم متجر إلكتروني برمجة خاصة', shortDesc: 'حلول برمجية مخصصة بالكامل بأداء عالٍ ومزايا تناسب نموذج عملك.', summary: 'تطوير منصة أو واجهة مخصصة من الصفر حسب منطق العمل.', deliverables: ['تحليل المتطلبات والمعمارية', 'برمجة نظيفة وسريعة وآمنة', 'تسليم الكود والتوثيق'], steps: ['توثيق المواصفات', 'التطوير والاختبار', 'النشر والتسليم'], timeline: 'حسب دراسة النطاق', audience: 'المنصات ذات التكامل الخاص', guarantee: 'كود منظم وقابل للتوسع' },
+        { id: 'motion', category: 'design', img: '12.png', badge: 'فيديو وإعلان', title: 'مقاطع موشن جرافيك للمنتجات', shortDesc: 'فيديوهات موشن جرافيك جذابة لإعلانات ومنصات التواصل الاجتماعي.', summary: 'مقاطع موشن قصيرة تبرز مزايا المنتج لرفع المشاهدة والنقر.', deliverables: ['سيناريو قصير + CTA', 'أبعاد تيك توك وريلز وشورتس', 'تسليم جاهز للنشر'], steps: ['كتابة السيناريو', 'التحريك والمونتاج', 'المراجعة والتصدير'], timeline: 'من 3 إلى 6 أيام عمل', audience: 'الإعلانات وإطلاق المنتجات', guarantee: 'جودة عالية مناسبة للمنصات' },
+        { id: 'banners', category: 'design', img: '9.png', badge: 'هوية بصرية', title: 'تصميم بنرات للمتجر بشكل احترافي', shortDesc: 'بنرات إعلانية عالية الدقة تبرز العروض والهوية البصرية لمتجرك.', summary: 'مجموعة بنرات متناسقة للواجهة الرئيسية والعروض الموسمية.', deliverables: ['مقاسات سطح المكتب والجوال', 'إبراز واضح للعرض والسعر', 'جاهزة للرفع على سلة وزد'], steps: ['تحديد العروض والألوان', 'تصميم النسخ المتجاوبة', 'تسليم الملفات الجاهزة'], timeline: 'من 24 إلى 72 ساعة', audience: 'المتاجر في المواسم والحملات', guarantee: 'تناسق بصري مع هوية المتجر' },
+        { id: 'freelance', category: 'business', img: '11.png', badge: 'خدمات إدارية', title: 'خدمة استخراج وثيقة عمل حر', shortDesc: 'إنجاز سريع وموثوق لاستخراج وثيقة العمل الحر في المملكة.', summary: 'إرشاد خطوة بخطوة لاستخراج وثيقة العمل الحر وتجهيز المتطلبات.', deliverables: ['مراجعة النشاط والمتطلبات', 'إرشاد خلال التقديم والربط', 'متابعة حتى صدور الوثيقة'], steps: ['التحقق من النشاط', 'إعداد البيانات المطلوبة', 'المتابعة حتى الاعتماد'], timeline: 'حسب اعتماد المنصة الرسمية', audience: 'المستقلون وأصحاب المتاجر', guarantee: 'متابعة واضحة حتى الإصدار' },
+        { id: 'tabby', category: 'business', img: '10.png', badge: 'مدفوعات وتقسيط', title: 'خدمة تفعيل تابي وتمارا', shortDesc: 'ربط وتفعيل خدمات الدفع بالتقسيط لرفع معدل إتمام الطلبات بمتجرك.', summary: 'تفعيل خيارات الشراء الآن والدفع لاحقاً لزيادة متوسط قيمة السلة.', deliverables: ['مراجعة جاهزية المتجر والسياسات', 'ضبط الربط داخل المنتج والسلة', 'اختبار عملية الدفع'], steps: ['فحص الجاهزية والسياسات', 'إعداد الربط والظهور', 'اختبار إتمام الطلب'], timeline: 'حسب موافقة مزود الخدمة', audience: 'المتاجر في السعودية والخليج', guarantee: 'اختبار عملي قبل الإطلاق' }
+      ];
+
+      var grid = document.getElementById('packages-grid');
+      grid.innerHTML = '';
+      PACKAGES.forEach(function (pkg) {
+        var waText = encodeURIComponent('أرغب في طلب خدمة: ' + pkg.title);
+        var article = document.createElement('article');
+        article.className = 'package-card glass-card rounded-2xl p-4 flex flex-col transition cursor-pointer';
+        article.setAttribute('data-category', pkg.category);
+        article.setAttribute('data-pkg-id', pkg.id);
+
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'aspect-square bg-white rounded-xl overflow-hidden flex items-center justify-center p-2 mb-4';
+
+        var img = document.createElement('img');
+        img.src = pkg.img;
+        img.alt = pkg.title;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-contain';
+        img.addEventListener('error', function () {
+          imgWrap.innerHTML = '';
+          var fb = document.createElement('span');
+          fb.className = 'text-slate-900 font-black text-sm text-center px-2';
+          fb.textContent = pkg.title;
+          imgWrap.appendChild(fb);
+        });
+        imgWrap.appendChild(img);
+
+        var h3 = document.createElement('h3');
+        h3.className = 'font-bold text-base mb-2';
+        h3.textContent = pkg.title;
+
+        var desc = document.createElement('p');
+        desc.className = 'text-slate-400 text-xs mb-4 flex-1';
+        desc.textContent = pkg.shortDesc;
+
+        var btn = document.createElement('a');
+        btn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + waText;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.className = 'wa-order-link w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold py-2.5 rounded-xl text-center transition';
+        btn.innerHTML = '<i class="fab fa-whatsapp ml-1"></i> اطلب الخدمة';
+
+        article.appendChild(imgWrap);
+        article.appendChild(h3);
+        article.appendChild(desc);
+        article.appendChild(btn);
+        grid.appendChild(article);
+      });
+
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var packageCards = grid.querySelectorAll('.package-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var filter = btn.getAttribute('data-filter');
+          packageCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      var deptTabs = document.querySelectorAll('.dept-tab');
+      var deptSections = document.querySelectorAll('.dept-showcase');
+      function activateDept(dept) {
+        deptTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-dept') === dept); });
+        deptSections.forEach(function (sec) {
+          var match = dept === 'all' || sec.getAttribute('data-dept-section') === dept;
+          sec.style.display = match ? 'block' : 'none';
+        });
+      }
+      deptTabs.forEach(function (tab) { tab.addEventListener('click', function () { activateDept(tab.getAttribute('data-dept')); }); });
+      document.querySelectorAll('[data-jump-dept]').forEach(function (link) {
+        link.addEventListener('click', function () { activateDept(link.getAttribute('data-jump-dept')); });
+      });
+
+      var srvModal = document.getElementById('serviceModal');
+      function openServiceModal(pkgId) {
+        var pkg = PACKAGES.find(function (p) { return p.id === pkgId; }) || PACKAGES[0];
+        document.getElementById('srvModalBadge').textContent = pkg.badge;
+        document.getElementById('srvModalTitle').textContent = pkg.title;
+        document.getElementById('srvModalSummary').textContent = pkg.summary;
+        document.getElementById('srvModalTimeline').textContent = pkg.timeline;
+        document.getElementById('srvModalAudience').textContent = pkg.audience;
+        document.getElementById('srvModalGuarantee').textContent = pkg.guarantee;
+        document.getElementById('srvModalDeliverables').innerHTML = pkg.deliverables.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+        document.getElementById('srvModalSteps').innerHTML = pkg.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        var msg = 'مرحباً Raed Agency، أرغب في الاستفسار وطلب خدمة: ' + pkg.title;
+        document.getElementById('srvModalWaBtn').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+        document.getElementById('srvModalMailBtn').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('طلب خدمة: ' + pkg.title) + '&body=' + encodeURIComponent(msg);
+        srvModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeServiceModal() {
+        srvModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+      grid.addEventListener('click', function (e) {
+        if (e.target.closest('.wa-order-link')) return;
+        var card = e.target.closest('.package-card');
+        if (card) openServiceModal(card.getAttribute('data-pkg-id'));
+      });
+      document.getElementById('srvModalClose').addEventListener('click', closeServiceModal);
+      document.querySelectorAll('[data-close-service-modal]').forEach(function (el) { el.addEventListener('click', closeServiceModal); });
+
+      document.getElementById('raed-contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('full-name').value.trim();
+        var phone = document.getElementById('phone-wa').value.trim();
+        var company = document.getElementById('company-name').value.trim() || 'غير محدد';
+        var dept = document.getElementById('department-select').value;
+        var details = document.getElementById('project-details').value.trim() || 'لا توجد تفاصيل إضافية';
+        var message =
+          'طلب جديد من موقع Raed Agency%0A' +
+          'الاسم: ' + encodeURIComponent(name) + '%0A' +
+          'الجوال: ' + encodeURIComponent(phone) + '%0A' +
+          'الشركة/المشروع: ' + encodeURIComponent(company) + '%0A' +
+          'القسم/العرض المطلوب: ' + encodeURIComponent(dept) + '%0A' +
+          'التفاصيل: ' + encodeURIComponent(details);
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + message, '_blank', 'noopener,noreferrer');
+      });
+
+            var legalPages = {
+        about: {
+          title: 'من نحن - Raed Agency',
+          html:
+            '<p><strong>Raed Agency</strong> وكالة متخصصة في الخدمات الرقمية والتسويقية والبرمجية في المملكة العربية السعودية (الرياض)، وموثقة في منصة الأعمال برقم <strong>0000142891</strong>.</p>' +
+            '<p>نعمل عبر فرق متخصصة (UI/UX، الكوبي رايتينج، SEO، إدارة الحسابات، السوشيال ميديا والميديا باينج، إنتاج الفيديو والموشن، الجرافيك، المبيعات، والبرمجة) لبناء متاجر ومنصات قابلة للنمو وتحقيق عائد واضح على الاستثمار.</p>' +
+            '<ul><li><strong>الشفافية والقياس:</strong> تقارير دورية واضحة للأداء والزيارات والتحويل.</li><li><strong>التكامل التشغيلي:</strong> ربط الهوية البصرية بالمحتوى والأرشفة والحملات المدفوعة.</li><li><strong>الدعم المستمر:</strong> متابعة ما بعد التسليم وتطوير مستمر حسب السوق السعودي والخليجي.</li></ul>'
+        },
+        privacy: {
+          title: 'سياسة الخصوصية',
+          html:
+            '<p>نحترم خصوصية عملائنا وزوارنا في <strong>Raed Agency</strong> ونلتزم بحماية البيانات التي يتم مشاركتها معنا عبر الموقع أو قنوات التواصل الرسمية.</p>' +
+            '<ul><li><strong>البيانات التي نجمعها:</strong> الاسم، رقم الجوال/واتساب، اسم الشركة أو المشروع، البريد الإلكتروني، وتفاصيل الطلب أو المشروع.</li>' +
+            '<li><strong>أغراض الاستخدام:</strong> الرد على الاستفسارات، إعداد عروض الأسعار والخطط، تنفيذ الخدمات المتفق عليها، وتحسين تجربة الاستخدام.</li>' +
+            '<li><strong>عدم المشاركة غير المصرح بها:</strong> لا نبيع أو نؤجر بياناتك لأي طرف ثالث، وتقتصر المشاركة على ما يقتضيه التنفيذ الفني أو المتطلبات النظامية.</li>' +
+            '<li><strong>الاحتفاظ والأمان:</strong> نطبق ضوابط تقنية وتنظيمية مناسبة لحماية البيانات، ويمكنك طلب تحديث أو حذف بيانات التواصل الخاصة بك عبر البريد الرسمي.</li></ul>'
+        },
+        terms: {
+          title: 'الشروط والأحكام',
+          html:
+            '<p>باستخدامك لموقع <strong>Raed Agency</strong> أو طلب أي من خدماتنا، فإنك توافق على الشروط والأحكام التالية:</p>' +
+            '<ul><li><strong>اعتماد النطاق:</strong> يتم تحديد نطاق العمل، المخرجات، المدة التقديرية، والتكلفة بوضوح قبل بدء التنفيذ.</li>' +
+            '<li><strong>مسؤولية العميل:</strong> يلتزم العميل بتوفير الوصولات والبيانات والهوية والموافقات اللازمة في الوقت المناسب لتفادي تأخير الجدول الزمني.</li>' +
+            '<li><strong>الحملات الإعلانية والمنصات:</strong> تخضع الإعلانات والسياسات لقرارات المنصات الخارجية (مثل تيك توك، سناب، ميتا، وجوجل) ولا نتحمل مسؤولية القيود المفروضة من جهة المنصة خارج نطاق الإعداد الفني.</li>' +
+            '<li><strong>الملكية الفكرية:</strong> تنتقل حقوق المخرجات النهائية المعتمدة للعميل بعد سداد المستحقات المتفق عليها، مع احتفاظ الوكالة بحق عرض النماذج العامة في سجل الأعمال ما لم يُتفق خطياً على السرية التامة.</li></ul>'
+        },
+        refund: {
+          title: 'سياسة الاسترجاع والاستبدال',
+          html:
+            '<p>نحرص في <strong>Raed Agency</strong> على وضوح سياسات الاسترجاع والاستبدال قبل بدء أي مشروع:</p>' +
+            '<ul><li><strong>قبل بدء التنفيذ:</strong> يمكن طلب إلغاء أو تعديل الطلب قبل مباشرة الفريق في العمل وفق الاتفاق المبدئي.</li>' +
+            '<li><strong>أثناء التنفيذ:</strong> في حال البدء الفعلي في التصميم أو البرمجة أو إعداد المحتوى، يتم احتساب قيمة الجزء المنفذ والساعات/المراحل المنجزة.</li>' +
+            '<li><strong>بعد التسليم أو الإطلاق:</strong> لا يتوفر استرجاع للخدمات الرقمية أو المقالات أو الحملات الإعلانية بعد التسليم النهائي أو بدء الإنفاق الإعلاني.</li>' +
+            '<li><strong>الاستبدال والمعالجة:</strong> في حال وجود خلل فني أو عدم مطابقة لبند متفق عليه ضمن النطاق، يتم معالجته وتعديله ضمن الضمان المتفق عليه.</li></ul>'
+        },
+        faq: {
+          title: 'الأسئلة الشائعة',
+          html:
+            '<ul>' +
+              '<li><strong>كيف أطلب خدمة أو باقة؟</strong> يمكنك الضغط على أي بطاقة خدمة لعرض تفاصيلها الكاملة ثم طلبها مباشرة عبر واتساب أو البريد، أو تعبئة نموذج التواصل.</li>' +
+              '<li><strong>هل تشمل خدمات المتاجر منصتي سلة وزد؟</strong> نعم، نوفر تصميم وتخصيص المتاجر على سلة وزد وشوبيفاي ووردبريس والبرمجة الخاصة، مع إرشاد ربط الدفع والشحن والتقسيط.</li>' +
+              '<li><strong>كم يستغرق ظهور نتائج SEO؟</strong> تبدأ التحسينات التقنية والأرشفة خلال أيام وأسابيع، بينما يتراوح بناء الترتيب العضوي المستدام عادةً بين 1 و3 أشهر حسب المنافسة وحجم المحتوى.</li>' +
+              '<li><strong>هل يمكن تخصيص باقة حسب ميزانيتي؟</strong> نعم، نُعد خططاً مرنة تناسب المشاريع الناشئة والمتاجر القائمة والمواسم مثل رمضان.</li>' +
+            '</ul>'
+        }
+      };
+      var legalModal = document.getElementById('legal-modal');
+      document.querySelectorAll('[data-legal-page]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var page = legalPages[btn.getAttribute('data-legal-page')];
+          if (!page) return;
+          document.getElementById('legal-modal-title').textContent = page.title;
+          document.getElementById('legal-modal-body').innerHTML = page.html;
+          legalModal.classList.remove('hidden');
+          legalModal.classList.add('flex');
+        });
+      });
+      function closeLegal() {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      }
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegal);
+      legalModal.addEventListener('click', function (e) { if (e.target === legalModal) closeLegal(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeServiceModal(); closeLegal(); }
+      });
+    })();
+  </script>
+</body>
+</html>
